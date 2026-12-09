@@ -144,8 +144,9 @@ img.photo.is-loaded { animation: fade .4s ease both; }
 
 /* pink header */
 .top {
-  position: relative; z-index: 2; padding: calc(30px + var(--safe-top)) 24px 0; color: #fff;
+  position: relative; padding: calc(30px + var(--safe-top)) 24px 74px; color: #fff;
   background: var(--dark);
+  border-radius: 0 0 36px 36px;
 }
 .top__bg { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
 .sparkle { position: absolute; color: var(--pink); line-height: 1; animation: twinkle 3s ease-in-out infinite; }
@@ -170,9 +171,7 @@ img.photo.is-loaded { animation: fade .4s ease both; }
 
 
 /* today's pick */
-/* the header melts into icing drips; the card floats on top of them */
-.icing { position: absolute; top: calc(100% - 1px); left: 0; width: 100%; height: 120px; pointer-events: none; }
-.special { position: relative; z-index: 3; margin: 98px 24px 0; animation: rise .7s var(--ease) .25s both; }
+.special { position: relative; z-index: 2; margin: -54px 24px 0; animation: rise .7s var(--ease) .25s both; }
 .special__card {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   height: 128px; padding: 0 14px 0 20px; border-radius: 24px; background: #fff;

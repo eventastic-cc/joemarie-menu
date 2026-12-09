@@ -2,7 +2,6 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import MenuButton from '../components/MenuButton.jsx'
 import ProductRow from '../components/ProductRow.jsx'
 import Special from '../components/Special.jsx'
-import Icing from '../components/Icing.jsx'
 import { RowSkeleton } from '../components/Skeleton.jsx'
 import useImagesReady from '../components/useImagesReady.js'
 import { categories, productsIn, mostLoved, todaysPicks } from '../data.js'
@@ -45,7 +44,6 @@ export default function Home() {
             </h1>
             <MenuButton className="glass-btn" />
           </div>
-          <Icing />
         </header>
 
         <Special items={todaysPicks()} />
