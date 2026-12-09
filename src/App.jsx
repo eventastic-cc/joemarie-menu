@@ -11,6 +11,9 @@ export default function App() {
   const { pathname } = useLocation()
   useEffect(() => {
     window.scrollTo(0, 0)
+    // Safari / Chrome tint their top bar with this colour: pink where the page starts pink.
+    const pinkTop = pathname === '/' || pathname === '/menu' || pathname.startsWith('/product/')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', pinkTop ? '#f9a8b4' : '#ffffff')
   }, [pathname])
 
   return (
