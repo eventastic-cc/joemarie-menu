@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import BottomNav from '../components/BottomNav.jsx'
+import TopBar from '../components/TopBar.jsx'
 import ProductRow from '../components/ProductRow.jsx'
 import { Heart } from '../components/Icons.jsx'
 import { useOrder } from '../OrderContext.jsx'
@@ -12,7 +12,8 @@ export default function Saved() {
   return (
     <>
       <main className="screen page">
-        <h1 className="page__title page__title--top">Saved</h1>
+        <TopBar />
+        <h1 className="page__title">Saved</h1>
         <p className="page__sub">{items.length ? `${items.length} favourite${items.length > 1 ? 's' : ''}` : 'Your favourites live here'}</p>
         {items.length === 0 ? (
           <div className="empty rise">
@@ -27,7 +28,6 @@ export default function Saved() {
           </div>
         )}
       </main>
-      <BottomNav />
     </>
   )
 }

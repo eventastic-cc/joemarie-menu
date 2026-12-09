@@ -30,3 +30,5 @@ export const Size = (p) => <I size={18} {...p}><path d="M7 4h10l-1.5 16h-7z" /><
 export const Sparkle = (p) => <I size={18} {...p}><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18" /></I>
 export const Leaf = (p) => <I size={18} {...p}><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z" /><path d="M5 19l7-7" /></I>
 export const Trash = (p) => <I size={18} {...p}><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13" /></I>
+export const Menu = (p) => <I {...p}><path d="M4 7h16M4 12h16M10 17h10" /></I>
+export const Close = (p) => <I {...p}><path d="M6 6l12 12M18 6L6 18" /></I>

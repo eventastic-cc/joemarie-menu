@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import BottomNav from '../components/BottomNav.jsx'
+import MenuButton from '../components/MenuButton.jsx'
 import ProductTile from '../components/ProductTile.jsx'
 import ProductRow from '../components/ProductRow.jsx'
 import Special from '../components/Special.jsx'
@@ -56,10 +56,13 @@ export default function Home() {
             <div className="top__hello">
               <h1>JoeMarie</h1>
             </div>
-            <Link to="/order" className="glass-btn" aria-label="Cart">
-              <Cart size={20} />
-              {count > 0 && <span className="badge" key={count}>{count}</span>}
-            </Link>
+            <div className="top__actions">
+              <Link to="/order" className="glass-btn" aria-label="Cart">
+                <Cart size={20} />
+                {count > 0 && <span className="badge" key={count}>{count}</span>}
+              </Link>
+              <MenuButton className="glass-btn" />
+            </div>
           </div>
 
           <label className="search">
@@ -117,7 +120,6 @@ export default function Home() {
           </>
         )}
       </main>
-      <BottomNav />
     </>
   )
 }

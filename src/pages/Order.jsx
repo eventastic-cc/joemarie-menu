@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import TopBar from '../components/TopBar.jsx'
-import BottomNav from '../components/BottomNav.jsx'
 import Photo from '../components/Photo.jsx'
 import { Plus, Minus, Cart, Check, Trash } from '../components/Icons.jsx'
 import { useOrder } from '../OrderContext.jsx'
@@ -73,7 +72,6 @@ export default function Order() {
           </button>
         </div>
       )}
-      <BottomNav />
 
       {placed && (
         <div className="overlay" role="dialog" aria-modal="true" aria-labelledby="placed-title">

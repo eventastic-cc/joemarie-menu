@@ -1,6 +1,5 @@
 import { useParams, Navigate } from 'react-router-dom'
 import TopBar from '../components/TopBar.jsx'
-import BottomNav from '../components/BottomNav.jsx'
 import ProductTile from '../components/ProductTile.jsx'
 import { getCategory, productsIn } from '../data.js'
 
@@ -20,7 +19,6 @@ export default function Category() {
           {items.map((p, i) => <ProductTile key={p.id} product={p} index={i} showPrice className="tile--big" />)}
         </div>
       </main>
-      <BottomNav />
     </>
   )
 }
