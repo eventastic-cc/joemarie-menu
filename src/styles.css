@@ -493,3 +493,30 @@ img.photo.is-loaded { animation: fade .4s ease both; }
 /* links slide in one after another when the menu opens */
 .drawer.is-open .drawer__link { animation: drawer-item .5s var(--ease) both; animation-delay: calc(.12s + var(--i, 0) * 45ms); }
 @keyframes drawer-item { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: none; } }
+
+/* ═════ SKELETON LOADING ═══════════════════════ */
+.sk {
+  display: block; border-radius: 10px;
+  background: linear-gradient(90deg, #fde6ea 25%, #fff4f6 50%, #fde6ea 75%) 0 0 / 200% 100%;
+  animation: shimmer 1.3s linear infinite;
+}
+.sk--light { background-image: linear-gradient(90deg, rgba(255, 255, 255, .28) 25%, rgba(255, 255, 255, .6) 50%, rgba(255, 255, 255, .28) 75%); }
+
+.tile--sk {
+  background: linear-gradient(90deg, #fcdde2 25%, #fff0f3 50%, #fcdde2 75%) 0 0 / 200% 100%;
+  animation: shimmer 1.3s linear infinite; box-shadow: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; padding-bottom: 14px;
+}
+.tile--sk::after { display: none; }
+.tile--sk:hover { transform: none; box-shadow: none; }
+.tile__skbar { width: 62%; height: 10px; border-radius: 5px; }
+.tile__skbar--short { width: 34%; }
+
+.detail-sk .hero__text { display: flex; flex-direction: column; animation: none; }
+.detail-sk .hero__text .sk { border-radius: 8px; }
+.hero__art--sk { animation: none; }
+.hero__art--sk .sk { width: 100%; height: 100%; border-radius: 68px 68px 24px 24px; }
+.sheet--sk { display: flex; flex-direction: column; min-height: 360px; }
+.sheet--sk > * { animation: none; }
+.sheet--sk .chips { margin-top: 22px; }
+.sheet--sk .chip { height: 70px; border-radius: 14px; }

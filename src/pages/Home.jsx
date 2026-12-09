@@ -4,6 +4,8 @@ import MenuButton from '../components/MenuButton.jsx'
 import ProductTile from '../components/ProductTile.jsx'
 import ProductRow from '../components/ProductRow.jsx'
 import Special from '../components/Special.jsx'
+import { TileSkeleton } from '../components/Skeleton.jsx'
+import useImagesReady from '../components/useImagesReady.js'
 import { Search, Cart, ArrowRight } from '../components/Icons.jsx'
 import { useOrder } from '../OrderContext.jsx'
 import { categories, products, productsIn, mostLoved, todaysPicks } from '../data.js'
@@ -39,6 +41,7 @@ export default function Home() {
     ? products.filter((p) => `${p.name} ${p.description} ${p.category}`.toLowerCase().includes(q))
     : []
   const railItems = productsIn(tab)
+  const railReady = useImagesReady(railItems.map((p) => p.image))
 
   return (
     <>
@@ -102,12 +105,18 @@ export default function Home() {
               {dot !== null && <span className="tabs__dot" style={{ left: dot }} />}
             </nav>
 
-            <div className="rail" onScroll={onRailScroll} key={tab}>
-              {railItems.map((p, i) => <ProductTile key={p.id} product={p} index={i} />)}
-              <Link to={`/menu/${tab}`} className="tile tile--more rise" style={{ '--i': railItems.length }}>
-                <ArrowRight />
-                <span>See all</span>
-              </Link>
+            <div className="rail" onScroll={onRailScroll} key={`${tab}-${railReady}`} aria-busy={!railReady}>
+              {railReady ? (
+                <>
+                  {railItems.map((p, i) => <ProductTile key={p.id} product={p} index={i} />)}
+                  <Link to={`/menu/${tab}`} className="tile tile--more rise" style={{ '--i': railItems.length }}>
+                    <ArrowRight />
+                    <span>See all</span>
+                  </Link>
+                </>
+              ) : (
+                railItems.map((p, i) => <TileSkeleton key={p.id} index={i} />)
+              )}
             </div>
             <div className="scrollbar"><span style={{ left: `${progress * 70}%` }} /></div>
 

@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useParams, Navigate, useNavigate } from 'react-router-dom'
 import TopBar from '../components/TopBar.jsx'
+import { DetailSkeleton } from '../components/Skeleton.jsx'
+import useImagesReady from '../components/useImagesReady.js'
 import Photo from '../components/Photo.jsx'
 import Price from '../components/Price.jsx'
 import { Star, Plus, Minus, Heart, Share, Size, Sparkle, Leaf, Check } from '../components/Icons.jsx'
@@ -23,6 +25,7 @@ export default function ProductDetail() {
   }, [toast])
 
   const product = getProduct(productId)
+  const ready = useImagesReady([product?.image])
   if (!product) return <Navigate to="/menu" replace />
   const category = getCategory(product.category)
   const stars = Math.round(product.rating || 5)
@@ -52,6 +55,7 @@ export default function ProductDetail() {
   return (
     <>
       <main className="detail" key={product.id}>
+        {!ready ? <DetailSkeleton /> : (<>
         <section className="hero">
           <div className="hero__bg">
             <span className="ring ring--a" />
@@ -98,6 +102,7 @@ export default function ProductDetail() {
             Made fresh at JoeMarie. Add it to your cart and show your order at the counter. We’ll have it ready for you.
           </p>
         </section>
+        </>)}
       </main>
 
       <footer className="actionbar fixed-bar">
