@@ -7,10 +7,7 @@
 
 export const CURRENCY = '$'
 
-// layout decides which design a category opens with:
-//   'builder'  → ice cream "Choose your flavour" + Your Choice sheet
-//   'list'     → bakery list cards (image on the right)
-//   'showcase' → large cake cards in a grid
+// unit (optional) is shown next to the price, e.g. "per scoop".
 export const categories = [
   {
     id: 'ice-cream',
@@ -18,7 +15,7 @@ export const categories = [
     tagline: 'Scoops made fresh every morning',
     emoji: '🍨',
     image: 'cat-icecream.jpg',
-    layout: 'builder',
+    unit: 'per scoop',
     color: '#f4b6c2',
   },
   {
@@ -27,7 +24,6 @@ export const categories = [
     tagline: 'Delicate French almond shells',
     emoji: '🧁',
     image: 'cat-macarons.jpg',
-    layout: 'list',
     color: '#e9a6a6',
   },
   {
@@ -36,7 +32,6 @@ export const categories = [
     tagline: 'Whole cakes for every celebration',
     emoji: '🎂',
     image: 'cat-cakes.jpg',
-    layout: 'showcase',
     color: '#f2c6b4',
   },
   {
@@ -45,7 +40,6 @@ export const categories = [
     tagline: 'Buttery, flaky, baked daily',
     emoji: '🥐',
     image: 'cat-pastries.jpg',
-    layout: 'list',
     color: '#f0cfa8',
   },
   {
@@ -54,7 +48,6 @@ export const categories = [
     tagline: 'Soft centres, crisp edges',
     emoji: '🍪',
     image: 'cat-cookies.jpg',
-    layout: 'list',
     color: '#e8c3a0',
   },
   {
@@ -63,7 +56,6 @@ export const categories = [
     tagline: 'Glazed, filled and sprinkled',
     emoji: '🍩',
     image: 'cat-donuts.jpg',
-    layout: 'list',
     color: '#f3b4cf',
   },
 ]
@@ -109,4 +101,12 @@ export const products = [
 export const getCategory = (id) => categories.find((c) => c.id === id)
 export const getProduct = (id) => products.find((p) => p.id === id)
 export const productsIn = (categoryId) => products.filter((p) => p.category === categoryId)
-export const money = (n) => `${CURRENCY}${Number(n).toFixed(2).replace(/\.00$/, '')}`
+export const amount = (n) => Number(n).toFixed(2).replace(/\.00$/, '')
+export const money = (n) => `${CURRENCY}${amount(n)}`
+
+// Home screen "Today's pick" card: the first item of every category.
+export const todaysPicks = () => categories.map((c) => productsIn(c.id)[0]).filter(Boolean)
+
+// Home screen "Recommended" list: the best rated items.
+export const mostLoved = (n = 6) =>
+  products.filter((p) => p.rating).sort((a, b) => b.rating - a.rating).slice(0, n)
