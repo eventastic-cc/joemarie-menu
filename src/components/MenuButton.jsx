@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { NavLink, useLocation } from 'react-router-dom'
-import { Menu, Close, Home, Cart, Heart } from './Icons.jsx'
-import { useOrder } from '../OrderContext.jsx'
+import { Menu, Close, Home, Heart } from './Icons.jsx'
+import { useSaved } from '../SavedContext.jsx'
 import { categories } from '../data.js'
 
 // Hamburger button (top right) that slides the site menu in from the right.
 export default function MenuButton({ className = 'ghost-btn' }) {
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
-  const { count, favs } = useOrder()
+  const { favs } = useSaved()
   const close = () => setOpen(false)
 
   useEffect(close, [pathname])
@@ -38,8 +38,7 @@ export default function MenuButton({ className = 'ghost-btn' }) {
             <div className="drawer__head">
               <span className="ring drawer__ring" />
               <div className="drawer__brand">
-                <strong>JoeMarie</strong>
-                <small>Patisserie</small>
+                <img src="./images/logo-mark.png" alt="JoeMarie Patisserie" />
               </div>
               <button className="drawer__close" onClick={close} aria-label="Close menu"><Close /></button>
             </div>
@@ -48,11 +47,7 @@ export default function MenuButton({ className = 'ghost-btn' }) {
               <NavLink to="/menu" end className={link} onClick={close} style={{ '--i': 0 }}>
                 <Home size={20} /><span>Home</span>
               </NavLink>
-              <NavLink to="/order" className={link} onClick={close} style={{ '--i': 1 }}>
-                <Cart size={20} /><span>Cart</span>
-                {count > 0 && <em className="drawer__count">{count}</em>}
-              </NavLink>
-              <NavLink to="/saved" className={link} onClick={close} style={{ '--i': 2 }}>
+              <NavLink to="/saved" className={link} onClick={close} style={{ '--i': 1 }}>
                 <Heart size={20} /><span>Saved</span>
                 {favs.length > 0 && <em className="drawer__count">{favs.length}</em>}
               </NavLink>
@@ -61,13 +56,13 @@ export default function MenuButton({ className = 'ghost-btn' }) {
             <p className="drawer__label">Our menu</p>
             <nav className="drawer__cats">
               {categories.map((c, i) => (
-                <NavLink key={c.id} to={`/menu/${c.id}`} className={link} onClick={close} style={{ '--i': i + 3 }}>
+                <NavLink key={c.id} to={`/menu/${c.id}`} className={link} onClick={close} style={{ '--i': i + 2 }}>
                   <span className="drawer__emoji">{c.emoji}</span><span>{c.name}</span>
                 </NavLink>
               ))}
             </nav>
 
-            <p className="drawer__foot">Made fresh every day · JoeMarie Patisserie</p>
+            <p className="drawer__foot">Made fresh every day</p>
           </aside>
         </div>,
         document.body

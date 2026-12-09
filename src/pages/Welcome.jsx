@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import Photo from '../components/Photo.jsx'
 import { mostLoved, todaysPicks } from '../data.js'
 
 // The loading screen stays at least MIN_TIME, and at most MAX_TIME (milliseconds),
@@ -10,6 +9,7 @@ const MAX_TIME = 4500
 const EXIT_TIME = 500
 
 const preloadList = () => [
+  'logo-mark.png',
   ...new Set([...todaysPicks(), ...mostLoved(8)].map((p) => p.image).filter(Boolean)),
 ]
 
@@ -53,10 +53,9 @@ export default function Welcome() {
       <span className="ring ring--3" />
 
       <div className="splash__center">
-        <div className="splash__logo">
-          <Photo src="welcome.jpg" emoji="🍦" alt="JoeMarie" className="splash__img" />
-        </div>
-        <h1 className="splash__title">JoeMarie</h1>
+        <h1 className="splash__logo">
+          <img src="./images/logo.png" alt="JoeMarie Patisserie" />
+        </h1>
         <p className="splash__sub">Patisserie</p>
       </div>
 

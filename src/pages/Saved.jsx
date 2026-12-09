@@ -2,11 +2,11 @@ import { Link } from 'react-router-dom'
 import TopBar from '../components/TopBar.jsx'
 import ProductRow from '../components/ProductRow.jsx'
 import { Heart } from '../components/Icons.jsx'
-import { useOrder } from '../OrderContext.jsx'
+import { useSaved } from '../SavedContext.jsx'
 import { getProduct } from '../data.js'
 
 export default function Saved() {
-  const { favs } = useOrder()
+  const { favs } = useSaved()
   const items = favs.map(getProduct).filter(Boolean)
 
   return (

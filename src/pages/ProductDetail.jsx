@@ -1,23 +1,19 @@
 import { useEffect, useState } from 'react'
-import { useParams, Navigate, useNavigate } from 'react-router-dom'
+import { useParams, Navigate } from 'react-router-dom'
 import TopBar from '../components/TopBar.jsx'
 import { DetailSkeleton } from '../components/Skeleton.jsx'
 import useImagesReady from '../components/useImagesReady.js'
 import Photo from '../components/Photo.jsx'
 import Price from '../components/Price.jsx'
-import { Star, Plus, Minus, Heart, Share, Size, Sparkle, Leaf, Check } from '../components/Icons.jsx'
-import { getProduct, getCategory, money } from '../data.js'
-import { useOrder } from '../OrderContext.jsx'
+import { Star, Heart, Share, Size, Sparkle, Leaf } from '../components/Icons.jsx'
+import { getProduct, getCategory } from '../data.js'
+import { useSaved } from '../SavedContext.jsx'
 
 export default function ProductDetail() {
   const { productId } = useParams()
-  const navigate = useNavigate()
-  const { add, isFav, toggleFav } = useOrder()
-  const [qty, setQty] = useState(1)
-  const [added, setAdded] = useState(false)
+  const { isFav, toggleFav } = useSaved()
   const [toast, setToast] = useState('')
 
-  useEffect(() => { setQty(1); setAdded(false) }, [productId])
   useEffect(() => {
     if (!toast) return
     const t = setTimeout(() => setToast(''), 1800)
@@ -37,11 +33,9 @@ export default function ProductDetail() {
     { icon: <Leaf />, label: category.name },
   ]
 
-  const addToCart = () => {
-    add(product.id, qty)
-    setAdded(true)
-    setToast(`${qty} × ${product.name} added to cart`)
-    setTimeout(() => setAdded(false), 1600)
+  const save = () => {
+    toggleFav(product.id)
+    setToast(fav ? 'Removed from saved' : 'Saved to favourites')
   }
 
   const share = async () => {
@@ -88,18 +82,9 @@ export default function ProductDetail() {
             ))}
           </div>
 
-          <div className="qty-row">
-            <span>Quantity</span>
-            <div className="stepper">
-              <button onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Less" disabled={qty === 1}><Minus /></button>
-              <strong>{qty}</strong>
-              <button onClick={() => setQty((q) => q + 1)} aria-label="More"><Plus /></button>
-            </div>
-          </div>
-
           <h2>Service</h2>
           <p className="sheet__text">
-            Made fresh at JoeMarie. Add it to your cart and show your order at the counter. We’ll have it ready for you.
+            Made fresh at JoeMarie. Ask our team at the counter and we’ll prepare it for you.
           </p>
         </section>
         </>)}
@@ -107,21 +92,13 @@ export default function ProductDetail() {
 
       <footer className="actionbar fixed-bar">
         <button className="square-btn" onClick={share} aria-label="Share"><Share /></button>
-        <button
-          className={`square-btn ${fav ? 'is-on' : ''}`}
-          onClick={() => { toggleFav(product.id); setToast(fav ? 'Removed from saved' : 'Saved to favourites') }}
-          aria-label={fav ? 'Remove from saved' : 'Save'}
-          aria-pressed={fav}
-        >
-          <Heart filled={fav} />
-        </button>
-        <button className={`pill pill--grow ${added ? 'is-done' : ''}`} onClick={addToCart}>
-          {added ? <><Check size={20} /> Added</> : <>Add to cart · {money(product.price * qty)}</>}
+        <button className={`pill pill--grow ${fav ? 'is-done' : ''}`} onClick={save} aria-pressed={fav}>
+          <Heart filled={fav} size={20} /> {fav ? 'Saved' : 'Save to favourites'}
         </button>
       </footer>
 
       {toast && (
-        <button className="toast" onClick={() => navigate('/order')}>{toast}</button>
+        <p className="toast" role="status">{toast}</p>
       )}
     </>
   )

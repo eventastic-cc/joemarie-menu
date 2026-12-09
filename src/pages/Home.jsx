@@ -1,12 +1,10 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
 import MenuButton from '../components/MenuButton.jsx'
 import ProductRow from '../components/ProductRow.jsx'
 import Special from '../components/Special.jsx'
 import { RowSkeleton } from '../components/Skeleton.jsx'
 import useImagesReady from '../components/useImagesReady.js'
-import { Search, Cart } from '../components/Icons.jsx'
-import { useOrder } from '../OrderContext.jsx'
+import { Search } from '../components/Icons.jsx'
 import { categories, products, productsIn, mostLoved, todaysPicks } from '../data.js'
 
 // First tab is "Recommended" (best rated), then one tab per category.
@@ -14,7 +12,6 @@ const tabs = [{ id: 'recommended', name: 'Recommended' }, ...categories]
 const itemsFor = (id) => (id === 'recommended' ? mostLoved(8) : productsIn(id))
 
 export default function Home() {
-  const { count } = useOrder()
   const [query, setQuery] = useState('')
   const [tab, setTab] = useState(tabs[0].id)
   const [dot, setDot] = useState(null)
@@ -50,16 +47,10 @@ export default function Home() {
           </div>
 
           <div className="top__bar">
-            <div className="top__hello">
-              <h1>JoeMarie</h1>
-            </div>
-            <div className="top__actions">
-              <Link to="/order" className="glass-btn" aria-label="Cart">
-                <Cart size={20} />
-                {count > 0 && <span className="badge" key={count}>{count}</span>}
-              </Link>
-              <MenuButton className="glass-btn" />
-            </div>
+            <h1 className="top__logo">
+              <img src="./images/logo-mark.png" alt="JoeMarie Patisserie" />
+            </h1>
+            <MenuButton className="glass-btn" />
           </div>
 
           <label className="search">
