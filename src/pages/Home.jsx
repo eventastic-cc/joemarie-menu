@@ -1,20 +1,22 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import MenuButton from '../components/MenuButton.jsx'
-import ProductTile from '../components/ProductTile.jsx'
 import ProductRow from '../components/ProductRow.jsx'
 import Special from '../components/Special.jsx'
-import { TileSkeleton } from '../components/Skeleton.jsx'
+import { RowSkeleton } from '../components/Skeleton.jsx'
 import useImagesReady from '../components/useImagesReady.js'
-import { Search, Cart, ArrowRight } from '../components/Icons.jsx'
+import { Search, Cart } from '../components/Icons.jsx'
 import { useOrder } from '../OrderContext.jsx'
 import { categories, products, productsIn, mostLoved, todaysPicks } from '../data.js'
+
+// First tab is "Recommended" (best rated), then one tab per category.
+const tabs = [{ id: 'recommended', name: 'Recommended' }, ...categories]
+const itemsFor = (id) => (id === 'recommended' ? mostLoved(8) : productsIn(id))
 
 export default function Home() {
   const { count } = useOrder()
   const [query, setQuery] = useState('')
-  const [tab, setTab] = useState(categories[0].id)
-  const [progress, setProgress] = useState(0)
+  const [tab, setTab] = useState(tabs[0].id)
   const [dot, setDot] = useState(null)
   const tabsRef = useRef(null)
   const tabRefs = useRef({})
@@ -28,20 +30,12 @@ export default function Home() {
     bar.scrollTo({ left: btn.offsetLeft - bar.clientWidth / 2 + btn.offsetWidth / 2, behavior: 'smooth' })
   }, [tab, query])
 
-  const pickTab = (id) => { setTab(id); setProgress(0) }
-
-  const onRailScroll = (e) => {
-    const el = e.currentTarget
-    const max = el.scrollWidth - el.clientWidth
-    setProgress(max > 0 ? el.scrollLeft / max : 0)
-  }
-
   const q = query.trim().toLowerCase()
   const results = q
     ? products.filter((p) => `${p.name} ${p.description} ${p.category}`.toLowerCase().includes(q))
     : []
-  const railItems = productsIn(tab)
-  const railReady = useImagesReady(railItems.map((p) => p.image))
+  const items = itemsFor(tab)
+  const ready = useImagesReady(items.map((p) => p.image))
 
   return (
     <>
@@ -91,12 +85,12 @@ export default function Home() {
             <Special items={todaysPicks()} />
 
             <nav className="tabs" aria-label="Categories" ref={tabsRef}>
-              {categories.map((t) => (
+              {tabs.map((t) => (
                 <button
                   key={t.id}
                   ref={(el) => { tabRefs.current[t.id] = el }}
                   className={`tabs__item ${tab === t.id ? 'is-active' : ''}`}
-                  onClick={() => pickTab(t.id)}
+                  onClick={() => setTab(t.id)}
                   aria-pressed={tab === t.id}
                 >
                   {t.name}
@@ -105,25 +99,11 @@ export default function Home() {
               {dot !== null && <span className="tabs__dot" style={{ left: dot }} />}
             </nav>
 
-            <div className="rail" onScroll={onRailScroll} key={`${tab}-${railReady}`} aria-busy={!railReady}>
-              {railReady ? (
-                <>
-                  {railItems.map((p, i) => <ProductTile key={p.id} product={p} index={i} />)}
-                  <Link to={`/menu/${tab}`} className="tile tile--more rise" style={{ '--i': railItems.length }}>
-                    <ArrowRight />
-                    <span>See all</span>
-                  </Link>
-                </>
-              ) : (
-                railItems.map((p, i) => <TileSkeleton key={p.id} index={i} />)
-              )}
-            </div>
-            <div className="scrollbar"><span style={{ left: `${progress * 70}%` }} /></div>
-
-            <section className="section">
-              <h2 className="section__title">Recommended</h2>
-              <div className="rows">
-                {mostLoved().map((p, i) => <ProductRow key={p.id} product={p} index={i} />)}
+            <section className="section section--tab" aria-live="polite" aria-busy={!ready}>
+              <div className="rows" key={`${tab}-${ready}`}>
+                {ready
+                  ? items.map((p, i) => <ProductRow key={p.id} product={p} index={i} />)
+                  : items.map((p, i) => <RowSkeleton key={p.id} index={i} />)}
               </div>
             </section>
           </>

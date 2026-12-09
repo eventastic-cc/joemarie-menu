@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Photo from '../components/Photo.jsx'
-import { categories, productsIn, mostLoved, todaysPicks } from '../data.js'
+import { mostLoved, todaysPicks } from '../data.js'
 
 // The loading screen stays at least MIN_TIME, and at most MAX_TIME (milliseconds),
 // while the first photos of the menu load in the background.
@@ -10,7 +10,7 @@ const MAX_TIME = 4500
 const EXIT_TIME = 500
 
 const preloadList = () => [
-  ...new Set([...todaysPicks(), ...productsIn(categories[0].id), ...mostLoved()].map((p) => p.image).filter(Boolean)),
+  ...new Set([...todaysPicks(), ...mostLoved(8)].map((p) => p.image).filter(Boolean)),
 ]
 
 export default function Welcome() {

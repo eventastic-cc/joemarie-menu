@@ -9,6 +9,17 @@ export const TileSkeleton = ({ big = false, index = 0 }) => (
   </div>
 )
 
+export const RowSkeleton = ({ index = 0 }) => (
+  <div className="row row--sk" style={{ '--i': index }} aria-hidden="true">
+    <span className="sk thumb" />
+    <div className="row__text">
+      <span className="sk" style={{ width: '58%', height: 13 }} />
+      <span className="sk" style={{ width: '82%', height: 10, marginTop: 9 }} />
+    </div>
+    <span className="sk" style={{ width: 44, height: 26 }} />
+  </div>
+)
+
 export const DetailSkeleton = () => (
   <div className="detail-sk" aria-busy="true">
     <section className="hero">
