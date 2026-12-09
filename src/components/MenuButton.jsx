@@ -36,7 +36,6 @@ export default function MenuButton({ className = 'ghost-btn' }) {
           <div className="drawer__scrim" onClick={close} />
           <aside className="drawer__panel" role="dialog" aria-modal="true" aria-label="Site menu">
             <div className="drawer__head">
-              <span className="ring drawer__ring" />
               <div className="drawer__brand">
                 <img src="./images/logo-mark.png" alt="JoeMarie Patisserie" />
               </div>

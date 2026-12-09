@@ -5,7 +5,6 @@ const I = ({ size = 22, children, ...rest }) => (
 
 export const ChevronLeft = (p) => <I {...p}><path d="M15 5l-7 7 7 7" /></I>
 export const ArrowRight = (p) => <I {...p}><path d="M5 12h14M13 6l6 6-6 6" /></I>
-export const Search = (p) => <I size={18} {...p}><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></I>
 export const Home = (p) => <I {...p}><path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z" /></I>
 export const Heart = ({ filled, ...p }) => (
   <I fill={filled ? 'currentColor' : 'none'} {...p}>

@@ -51,10 +51,6 @@ export default function ProductDetail() {
       <main className="detail" key={product.id}>
         {!ready ? <DetailSkeleton /> : (<>
         <section className="hero">
-          <div className="hero__bg">
-            <span className="ring ring--a" />
-            <span className="ring ring--b" />
-          </div>
           <TopBar light />
           <div className="hero__text">
             <h1>{product.name}</h1>

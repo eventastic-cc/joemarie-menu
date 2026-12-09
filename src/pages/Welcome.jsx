@@ -48,9 +48,6 @@ export default function Welcome() {
 
   return (
     <main className={`splash ${leaving ? 'splash--out' : ''}`}>
-      <span className="ring ring--1" />
-      <span className="ring ring--2" />
-      <span className="ring ring--3" />
 
       <div className="splash__center">
         <h1 className="splash__logo">
